@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f6fb">
-    <meta name="description" content="Explore three colorful islands and play a curious little quiz adventure.">
+    <meta name="theme-color" content="#101626">
+    <meta name="description" content="Protect Pip in three colorful island adventures with boss battles, big questions, and original music.">
     <title>Curious? — Island Adventure</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
@@ -13,79 +13,42 @@
     <main class="page-shell">
       <header class="topbar">
         <a class="wordmark" href="./" aria-label="Curious quiz home"><span class="brand-mark" aria-hidden="true">?</span> curious</a>
-        <span class="topbar-note">A little knowledge goes a long way</span>
+        <div class="topbar-actions"><span class="topbar-note">Protect Pip. Explore every island.</span><button id="sound-button" class="sound-button" type="button" aria-pressed="false" aria-label="Turn on island music">♫ <span>Sound off</span></button></div>
       </header>
 
       <section id="home-screen" class="screen home-screen" aria-labelledby="page-title">
         <div class="home-heading">
           <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR BRAIN'S NEXT ADVENTURE</div>
           <h1 id="page-title">Pick an island, <span>explorer!</span></h1>
-          <p class="intro-copy">Follow the trail, answer a quick question at each stop, and open new shores.</p>
+          <p class="intro-copy">Protect Pip from colorful island monsters! Answer questions to hit back, but watch your hearts.</p>
         </div>
-
         <div class="buddy-row">
-          <div class="buddy" aria-label="Pip the island guide">
-            <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
-              <ellipse cx="60" cy="107" rx="33" ry="7" fill="#dfe2ef"/>
-              <path d="M32 43 23 25q-2-5 4-4l22 10m40 12 9-18q2-5-4-4L72 31" fill="#81d8bd" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M29 62c0-23 13-38 31-38s31 15 31 38v24c0 12-10 19-31 19S29 98 29 86z" fill="#94e5c7" stroke="#294b4e" stroke-width="4"/>
-              <path d="M35 83c-12 0-19 7-20 18 11 2 22-1 29-8m41-10c12 0 19 7 20 18-11 2-22-1-29-8" fill="#94e5c7" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="48" cy="61" r="3.5" fill="#20233a"/><circle cx="72" cy="61" r="3.5" fill="#20233a"/>
-              <path d="M52 73q8 8 16 0" fill="none" stroke="#294b4e" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="39" cy="70" r="4" fill="#ff9b9b" opacity=".8"/><circle cx="81" cy="70" r="4" fill="#ff9b9b" opacity=".8"/>
-              <path d="M88 50q10-11 15-1l-5 7" fill="#94e5c7" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M97 54v-9q0-4 4-4t4 4v7q0-4 4-3t2 7" fill="#ffd166" stroke="#294b4e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <div class="buddy buddy-home" aria-label="Pip the island guide">
+            <svg viewBox="0 0 120 120" role="img" aria-hidden="true"><ellipse cx="60" cy="107" rx="33" ry="7" fill="#dfe2ef"/><path d="M32 43 23 25q-2-5 4-4l22 10m40 12 9-18q2-5-4-4L72 31" fill="#81d8bd" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 62c0-23 13-38 31-38s31 15 31 38v24c0 12-10 19-31 19S29 98 29 86z" fill="#94e5c7" stroke="#294b4e" stroke-width="4"/><path d="M35 83c-12 0-19 7-20 18 11 2 22-1 29-8m41-10c12 0 19 7 20 18-11 2-22-1-29-8" fill="#94e5c7" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="61" r="3.5" fill="#20233a"/><circle cx="72" cy="61" r="3.5" fill="#20233a"/><path d="M52 73q8 8 16 0" fill="none" stroke="#294b4e" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="70" r="4" fill="#ff9b9b" opacity=".8"/><circle cx="81" cy="70" r="4" fill="#ff9b9b" opacity=".8"/><path d="M88 50q10-11 15-1l-5 7" fill="#94e5c7" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 54v-9q0-4 4-4t4 4v7q0-4 4-3t2 7" fill="#ffd166" stroke="#294b4e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div class="speech-bubble"><span class="buddy-name">PIP SAYS</span><p id="buddy-message" aria-live="polite">Hey, explorer! I'm Pip. Pick an island and let's find some fun facts!</p></div>
         </div>
-
         <div id="map-list" class="map-list" aria-label="Choose an island"></div>
       </section>
 
       <section id="map-screen" class="screen map-screen" hidden aria-labelledby="map-title">
-        <div class="map-toolbar">
-          <button id="back-home-button" class="text-button" type="button"><span aria-hidden="true">←</span> All islands</button>
-          <span id="map-progress" class="map-progress"></span>
-        </div>
-        <div class="map-heading">
-          <p id="map-difficulty" class="eyebrow"><span class="eyebrow-dot"></span> EASY PEASY</p>
-          <h2 id="map-title">Clover Cove</h2>
-          <p id="map-description" class="map-description"></p>
-        </div>
-        <div id="island-stage" class="island-stage" aria-label="Island level trail">
-          <div class="island-land"></div>
-          <span class="scenery scenery-palm" aria-hidden="true">🌴</span>
-          <span class="scenery scenery-flower" aria-hidden="true">🌼</span>
-          <span class="scenery scenery-rock" aria-hidden="true">🪨</span>
-          <span class="scenery scenery-palm-two" aria-hidden="true">🌳</span>
-          <svg class="trail-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path id="trail-path" d=""/></svg>
-          <div id="level-nodes" class="level-nodes"></div>
-        </div>
-        <p class="map-hint">Tap a glowing stop to play its question.</p>
+        <div class="map-toolbar"><button id="back-home-button" class="text-button" type="button"><span aria-hidden="true">←</span> All islands</button><span id="map-progress" class="map-progress"></span></div>
+        <div class="map-heading"><p id="map-difficulty" class="eyebrow"><span class="eyebrow-dot"></span> EASY PEASY</p><h2 id="map-title">Clover Cove</h2><p id="map-description" class="map-description"></p><p id="heart-display" class="heart-display" aria-live="polite"></p></div>
+        <div id="island-stage" class="island-stage" aria-label="Island level trail"><div class="island-land"></div><span class="scenery scenery-palm" aria-hidden="true">🌴</span><span class="scenery scenery-flower" aria-hidden="true">🌼</span><span class="scenery scenery-rock" aria-hidden="true">🪨</span><span class="scenery scenery-palm-two" aria-hidden="true">🌳</span><svg class="trail-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path id="trail-path" d=""/></svg><div id="level-nodes" class="level-nodes"></div></div>
+        <p class="map-hint">Every level has a monster to beat. Tap the glowing trail stop!</p>
       </section>
 
       <section id="question-screen" class="screen question-screen" hidden aria-labelledby="question-text">
         <div class="quiz-toolbar"><button id="quiz-back-button" class="text-button" type="button"><span aria-hidden="true">←</span> Island map</button><span id="level-label" class="level-label"></span></div>
-        <div class="quiz-meta"><span id="question-count">QUESTION 1 OF 1</span><span id="score-count">0 POINTS</span></div>
-        <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
-        <p id="category-label" class="category-label">GENERAL KNOWLEDGE</p>
-        <h2 id="question-text" class="question-text" tabindex="-1"></h2>
-        <div id="answer-list" class="answer-list" role="group" aria-label="Choose an answer"></div>
-        <p id="feedback" class="feedback" aria-live="polite"></p>
-        <button id="action-button" class="button button-primary action-button" type="button" disabled>Check answer <span aria-hidden="true">→</span></button>
+        <div class="battle-status"><div class="health-line"><span class="health-name">PIP</span><span id="heart-display-battle" class="heart-display" aria-label="Pip's hearts"></span></div><div class="heart-track"><div id="heart-fill" class="heart-fill"></div></div><div class="health-line boss-health-line"><span id="boss-name" class="health-name">BOSS</span><span id="boss-hp-text" class="boss-hp-text"></span></div><div class="boss-track"><div id="boss-fill" class="boss-fill"></div></div>
+          <div id="battle-arena" class="battle-arena"><div id="pip-fighter" class="fighter pip-fighter" aria-label="Pip, your buddy"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="107" rx="33" ry="7" fill="#101626" opacity=".25"/><path d="M32 43 23 25q-2-5 4-4l22 10m40 12 9-18q2-5-4-4L72 31" fill="#81d8bd" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 62c0-23 13-38 31-38s31 15 31 38v24c0 12-10 19-31 19S29 98 29 86z" fill="#94e5c7" stroke="#294b4e" stroke-width="4"/><path d="M35 83c-12 0-19 7-20 18 11 2 22-1 29-8m41-10c12 0 19 7 20 18-11 2-22-1-29-8" fill="#94e5c7" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="61" r="3.5" fill="#20233a"/><circle cx="72" cy="61" r="3.5" fill="#20233a"/><path d="M52 73q8 8 16 0" fill="none" stroke="#294b4e" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="70" r="4" fill="#ff9b9b" opacity=".8"/><circle cx="81" cy="70" r="4" fill="#ff9b9b" opacity=".8"/><path d="M88 50q10-11 15-1l-5 7" fill="#94e5c7" stroke="#294b4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 54v-9q0-4 4-4t4 4v7q0-4 4-3t2 7" fill="#ffd166" stroke="#294b4e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="fight-spark" aria-hidden="true">✦</span><div id="monster-fighter" class="fighter monster-fighter" aria-label="Island monster"><span id="monster-emoji" class="monster-emoji">👾</span></div><div class="arena-caption"><span>YOUR BUDDY</span><span>ISLAND MONSTER</span></div></div>
+        </div>
+        <div class="question-progress-label"><span id="question-count">QUESTION 1 OF 5</span><span id="score-count">0 HITS</span></div><div class="progress-track" role="progressbar" aria-label="Boss battle progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
+        <p id="category-label" class="category-label">BOSS BATTLE</p><h2 id="question-text" class="question-text" tabindex="-1"></h2><div id="answer-list" class="answer-list" role="group" aria-label="Choose an answer"></div><p id="feedback" class="feedback" aria-live="polite"></p><button id="action-button" class="button button-primary action-button" type="button" disabled>Attack! <span aria-hidden="true">⚔</span></button>
       </section>
 
-      <section id="result-screen" class="screen result-screen" hidden aria-labelledby="result-title">
-        <div id="result-emoji" class="result-emoji" aria-hidden="true">🎉</div>
-        <p class="eyebrow result-eyebrow"><span class="eyebrow-dot"></span> STOP COMPLETE</p>
-        <h2 id="result-title" class="result-title">Nicely done!</h2>
-        <p id="result-copy" class="result-copy"></p>
-        <div class="score-badge"><span id="final-score" class="final-score">1/1</span><span class="score-caption">YOUR ANSWER</span></div>
-        <button id="result-next-button" class="button button-primary" type="button">Back to the island <span aria-hidden="true">→</span></button>
-        <button id="result-home-button" class="text-button result-home-button" type="button">Choose another island</button>
-      </section>
-
+      <section id="result-screen" class="screen result-screen" hidden aria-labelledby="result-title"><div id="result-emoji" class="result-emoji" aria-hidden="true">🎉</div><p class="eyebrow result-eyebrow"><span class="eyebrow-dot"></span> BATTLE COMPLETE</p><h2 id="result-title" class="result-title">Monster defeated!</h2><p id="result-copy" class="result-copy"></p><div class="score-badge"><span id="final-score" class="final-score">5/5</span><span class="score-caption">CORRECT HITS</span></div><button id="result-next-button" class="button button-primary" type="button">Back to the island <span aria-hidden="true">→</span></button><button id="result-home-button" class="text-button result-home-button" type="button">Choose another island</button></section>
+      <section id="game-over-screen" class="screen result-screen game-over-screen" hidden aria-labelledby="game-over-title"><div class="result-emoji" aria-hidden="true">💚</div><p class="eyebrow result-eyebrow"><span class="eyebrow-dot"></span> PIP NEEDS A BREATHER</p><h2 id="game-over-title" class="result-title">Let's try this island again!</h2><p class="result-copy">That monster was a tough one! The island trail starts over, and Pip gets three fresh hearts. You’ve got this!</p><button id="retry-map-button" class="button button-primary" type="button">Restart island <span aria-hidden="true">↻</span></button><button id="game-over-home-button" class="text-button result-home-button" type="button">Choose another island</button></section>
       <footer class="page-footer">MADE FOR CURIOUS MINDS <span aria-hidden="true">✦</span></footer>
     </main>
   </body>

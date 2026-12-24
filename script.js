@@ -1,311 +1,81 @@
 const maps = [
-  {
-    name: 'Clover Cove', difficulty: 'EASY PEASY', difficultyName: 'Easy', theme: 'green',
-    emoji: '🌿', description: 'A sunny little island for curious beginners.',
-    levels: [
-      { name: 'Sunny Start', question: 'Which planet is the largest in our solar system?', answers: ['Saturn', 'Jupiter', 'Neptune', 'Earth'], correct: 1 },
-      { name: 'Shell Shore', question: 'What is the capital city of Japan?', answers: ['Kyoto', 'Seoul', 'Tokyo', 'Osaka'], correct: 2 },
-      { name: 'Daisy Fields', question: 'How many sides does a hexagon have?', answers: ['Five', 'Six', 'Seven', 'Eight'], correct: 1 },
-      { name: 'Pebble Path', question: 'Which ocean is the largest on Earth?', answers: ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean', 'Pacific Ocean'], correct: 3 },
-      { name: 'Palm Point', question: 'Which animal is the tallest in the world?', answers: ['Elephant', 'Giraffe', 'Ostrich', 'Camel'], correct: 1 }
-    ]
-  },
-  {
-    name: 'Ember Atoll', difficulty: 'GETTING TRICKY', difficultyName: 'Medium', theme: 'red',
-    emoji: '🌺', description: 'A warm red island with a few brain-teasers.',
-    levels: [
-      { name: 'Coral Camp', question: 'Who painted the Mona Lisa?', answers: ['Vincent van Gogh', 'Claude Monet', 'Leonardo da Vinci', 'Pablo Picasso'], correct: 2 },
-      { name: 'Crimson Creek', question: 'What is the chemical symbol for gold?', answers: ['Go', 'Gd', 'Ag', 'Au'], correct: 3 },
-      { name: 'Parrot Peak', question: 'What is the smallest prime number?', answers: ['0', '1', '2', '3'], correct: 2 },
-      { name: 'Red Rock Bay', question: 'Which is the largest desert on Earth?', answers: ['Sahara', 'Gobi', 'Arabian', 'Antarctic'], correct: 3 },
-      { name: 'Sunset Summit', question: 'How many bones are in a typical adult human body?', answers: ['106', '206', '306', '406'], correct: 1 }
-    ]
-  },
-  {
-    name: 'Amethyst Isle', difficulty: 'BRAINY TERRITORY', difficultyName: 'Hard', theme: 'purple',
-    emoji: '💜', description: 'A mysterious purple island for expert explorers.',
-    levels: [
-      { name: 'Violet Vale', question: 'Which country has the most natural lakes?', answers: ['Finland', 'Canada', 'Brazil', 'Australia'], correct: 1 },
-      { name: 'Crystal Creek', question: 'What is the SI unit of electrical resistance?', answers: ['Watt', 'Volt', 'Ohm', 'Ampere'], correct: 2 },
-      { name: 'Moonlit Marsh', question: 'Which metal is liquid at room temperature?', answers: ['Gallium', 'Mercury', 'Sodium', 'Titanium'], correct: 1 },
-      { name: 'Echo Cliffs', question: 'What is the deepest known ocean trench?', answers: ['Tonga Trench', 'Java Trench', 'Puerto Rico Trench', 'Mariana Trench'], correct: 3 },
-      { name: 'Starfall Peak', question: 'What is the largest moon in our solar system?', answers: ['Titan', 'Europa', 'Ganymede', 'Earth’s Moon'], correct: 2 }
-    ]
-  }
+  { name: 'Clover Cove', difficulty: 'EASY PEASY', difficultyName: 'Easy', emoji: '🌿', description: 'A sunny little island for curious beginners.', monsterColor: 'green', monsters: [['Moss Muncher','🐸'],['Leaf Sneak','🦎'],['Bramble Bug','🐛'],['Clover Crawler','🕷️'],['Thorny Toad','🐸']], facts: [
+    [['Which planet is the largest in our solar system?','Jupiter','Saturn','Neptune','Earth'],['What is the capital city of Japan?','Tokyo','Kyoto','Seoul','Osaka'],['How many sides does a hexagon have?','Six','Five','Seven','Eight'],['Which ocean is the largest on Earth?','Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean'],['Which animal is the tallest in the world?','Giraffe','Elephant','Ostrich','Camel']],
+    [['What is the chemical symbol for gold?','Au','Ag','Fe','Go'],['What is the smallest prime number?','2','0','1','3'],['Which star is closest to Earth?','The Sun','Sirius','Polaris','Proxima Centauri'],['How many legs does a spider have?','Eight','Six','Ten','Twelve'],['Which season comes after spring?','Summer','Autumn','Winter','Spring']],
+    [['What do bees collect from flowers to make honey?','Nectar','Sand','Dew','Sap'],['Which shape has three sides?','Triangle','Square','Pentagon','Circle'],['What is frozen water called?','Ice','Steam','Salt','Snowflake'],['Which animal says “moo”?','Cow','Sheep','Horse','Duck'],['How many days are in a week?','Seven','Five','Six','Eight']],
+    [['Which instrument has black and white keys?','Piano','Violin','Drum','Flute'],['What color do you get by mixing blue and yellow?','Green','Purple','Orange','Pink'],['Which fruit is famous for keeping the doctor away?','Apple','Banana','Grape','Pear'],['Where do fish live?','Water','Desert','Trees','Caves'],['What is a baby dog called?','Puppy','Kitten','Calf','Foal']],
+    [['Which planet is known as the Red Planet?','Mars','Venus','Mercury','Saturn'],['How many wheels does a bicycle have?','Two','One','Three','Four'],['What is the opposite of north?','South','East','West','Up'],['Which bird is known for its colorful tail feathers?','Peacock','Robin','Penguin','Owl'],['What do caterpillars turn into?','Butterflies','Frogs','Beetles','Birds']]
+  ] },
+  { name: 'Ember Atoll', difficulty: 'GETTING TRICKY', difficultyName: 'Medium', emoji: '🌺', description: 'A warm red island with fierce facts and lively battles.', monsterColor: 'red', monsters: [['Lava Lizard','🦎'],['Ember Bat','🦇'],['Ruby Rumbler','🦀'],['Flame Fang','🐲'],['Blazing Beetle','🪲']], facts: [
+    [['Who painted the Mona Lisa?','Leonardo da Vinci','Vincent van Gogh','Claude Monet','Pablo Picasso'],['What is the largest desert on Earth?','Antarctica','Sahara','Gobi','Arabian'],['How many bones are in an adult human body?','206','106','306','406'],['Which gas do plants absorb from the air?','Carbon dioxide','Oxygen','Helium','Hydrogen'],['What is the capital of Canada?','Ottawa','Toronto','Vancouver','Montreal']],
+    [['Which country invented paper?','China','Egypt','Greece','India'],['What is the hardest natural substance?','Diamond','Quartz','Iron','Granite'],['Which blood type is called the universal donor?','O negative','AB positive','A positive','B negative'],['How many strings does a standard guitar have?','Six','Four','Five','Eight'],['Which planet has the Great Red Spot?','Jupiter','Mars','Neptune','Venus']],
+    [['What is the longest river in South America?','Amazon River','Nile','Mississippi','Danube'],['Which element has the symbol Na?','Sodium','Nitrogen','Neon','Nickel'],['What is the square root of 144?','12','11','14','16'],['In which city would you find the Colosseum?','Rome','Athens','Paris','Cairo'],['Which mammal can truly fly?','Bat','Flying squirrel','Sugar glider','Colugo']],
+    [['What is the currency of the United Kingdom?','Pound sterling','Euro','Franc','Krone'],['Which layer of Earth lies beneath the crust?','Mantle','Inner core','Outer core','Atmosphere'],['How many players from one team are on a soccer field?','11','9','10','12'],['Which language has the most native speakers?','Mandarin Chinese','English','Spanish','Hindi'],['What is the main ingredient in traditional glass?','Silica sand','Clay','Limestone','Salt']],
+    [['Who wrote “The Hobbit”?','J. R. R. Tolkien','C. S. Lewis','Roald Dahl','Jules Verne'],['What is the largest internal organ in the human body?','Liver','Lung','Heart','Kidney'],['Which ocean lies between Africa and Australia?','Indian Ocean','Atlantic Ocean','Pacific Ocean','Arctic Ocean'],['What is the chemical formula for table salt?','NaCl','H2O','CO2','KCl'],['Which instrument measures air pressure?','Barometer','Thermometer','Hygrometer','Anemometer']]
+  ] },
+  { name: 'Amethyst Isle', difficulty: 'BRAINY TERRITORY', difficultyName: 'Hard', emoji: '💜', description: 'A mysterious purple island for expert explorers.', monsterColor: 'purple', monsters: [['Gloom Gargoyle','🦇'],['Amethyst Hydra','🐉'],['Void Viper','🐍'],['Crystal Kraken','🦑'],['Nightfall Titan','👾']], facts: [
+    [['Which country has the most natural lakes?','Canada','Finland','Brazil','Australia'],['What is the SI unit of electrical resistance?','Ohm','Watt','Volt','Ampere'],['Which metal is liquid at room temperature?','Mercury','Gallium','Sodium','Titanium'],['What is the deepest known ocean trench?','Mariana Trench','Tonga Trench','Java Trench','Puerto Rico Trench'],['What is the largest moon in our solar system?','Ganymede','Titan','Europa','Earth’s Moon']],
+    [['Which treaty formally ended World War I between Germany and the Allies?','Treaty of Versailles','Treaty of Paris','Treaty of Utrecht','Treaty of Ghent'],['What is the approximate speed of light in vacuum?','300,000 km/s','30,000 km/s','3 million km/s','150,000 km/s'],['Which mathematician is associated with the incompleteness theorems?','Kurt Gödel','Alan Turing','Euclid','Blaise Pascal'],['What is the smallest bone in the human body?','Stapes','Malleus','Incus','Hyoid'],['Which particle carries the electromagnetic force?','Photon','Gluon','W boson','Neutrino']],
+    [['What is the capital of Kazakhstan?','Astana','Almaty','Tashkent','Bishkek'],['Which enzyme begins starch digestion in the mouth?','Amylase','Pepsin','Lipase','Lactase'],['What is the only even prime number?','2','0','4','6'],['Which strait separates Asia and North America?','Bering Strait','Dover Strait','Strait of Gibraltar','Magellan Strait'],['What is the SI base unit of luminous intensity?','Candela','Lumen','Lux','Nit'],['Which ancient civilization built Machu Picchu?','Inca','Maya','Aztec','Olmec'],['What is the process plants use to lose water vapor through leaves?','Transpiration','Respiration','Fermentation','Germination'],['Which number is represented by the Roman numeral XL?','40','60','90','15'],['What is the largest component of Earth’s atmosphere?','Nitrogen','Oxygen','Argon','Carbon dioxide'],['Which composer wrote the “Moonlight Sonata”?','Ludwig van Beethoven','Wolfgang Amadeus Mozart','Frédéric Chopin','Johann Sebastian Bach']],
+    [['Which scientist formulated the uncertainty principle?','Werner Heisenberg','Niels Bohr','Erwin Schrödinger','Max Planck'],['What is the study of fungi called?','Mycology','Ecology','Virology','Botany'],['Which stratum of the atmosphere contains most of the ozone layer?','Stratosphere','Troposphere','Mesosphere','Thermosphere'],['What is the largest artery in the human body?','Aorta','Pulmonary artery','Carotid artery','Femoral artery'],['Which language family does Finnish belong to?','Uralic','Germanic','Romance','Slavic'],['What is the name of the boundary around a black hole beyond which light cannot escape?','Event horizon','Accretion disk','Singularity','Ergosphere'],['Which philosopher wrote “The Republic”?','Plato','Aristotle','Socrates','Heraclitus'],['What is the approximate pH of pure water at room temperature?','7','0','5','14'],['Which continent contains the Atacama Desert?','South America','Africa','Asia','Australia'],['What is the name for a word that has the opposite meaning of another?','Antonym','Synonym','Homonym','Acronym']],
+    [['Which mathematician proved the last theorem that bears his name in 1994?','Andrew Wiles','Pierre de Fermat','John Nash','Évariste Galois'],['What is the most abundant noble gas in Earth’s atmosphere?','Argon','Neon','Helium','Krypton'],['Which part of a neuron receives incoming signals?','Dendrite','Axon','Myelin sheath','Synapse'],['What is the capital of Bhutan?','Thimphu','Kathmandu','Dhaka','Paro'],['Which geological eon are we living in?','Phanerozoic','Proterozoic','Archean','Hadean'],['What is the name of the scale used to measure mineral hardness?','Mohs scale','Richter scale','Beaufort scale','Fujita scale'],['Which astronomer introduced the three laws of planetary motion?','Johannes Kepler','Tycho Brahe','Nicolaus Copernicus','Edwin Hubble'],['What is the term for animals active mainly at dawn and dusk?','Crepuscular','Nocturnal','Diurnal','Seasonal'],['Which Greek letter is commonly used to denote wavelength?','Lambda','Sigma','Theta','Omega'],['What is the largest one of Saturn’s moons?','Titan','Enceladus','Rhea','Iapetus']]
+  ] }
 ];
 
-const levelPositions = [[18, 75], [36, 54], [55, 67], [75, 45], [61, 25]];
-const storageKey = 'curious-island-progress-v1';
-const homeScreen = document.querySelector('#home-screen');
-const mapScreen = document.querySelector('#map-screen');
-const questionScreen = document.querySelector('#question-screen');
-const resultScreen = document.querySelector('#result-screen');
-const mapList = document.querySelector('#map-list');
-const levelNodes = document.querySelector('#level-nodes');
-const islandStage = document.querySelector('#island-stage');
-const buddyMessage = document.querySelector('#buddy-message');
-const actionButton = document.querySelector('#action-button');
-const questionCount = document.querySelector('#question-count');
-const scoreCount = document.querySelector('#score-count');
-const progressTrack = document.querySelector('.progress-track');
-const progressFill = document.querySelector('#progress-fill');
-const questionText = document.querySelector('#question-text');
-const answerList = document.querySelector('#answer-list');
-const feedback = document.querySelector('#feedback');
+const levelPositions = [[18,75],[36,54],[55,67],[75,45],[61,25]];
+const storageKey='curious-island-progress-v1';
+const totalQuestions=[5,10,20];
+const screenIds=['#home-screen','#map-screen','#question-screen','#result-screen','#game-over-screen'];
+const screens=screenIds.map((id)=>document.querySelector(id));
+const mapList=document.querySelector('#map-list');
+const levelNodes=document.querySelector('#level-nodes');
+const islandStage=document.querySelector('#island-stage');
+const buddyMessage=document.querySelector('#buddy-message');
+const actionButton=document.querySelector('#action-button');
+const questionCount=document.querySelector('#question-count');
+const scoreCount=document.querySelector('#score-count');
+const progressTrack=document.querySelector('.progress-track');
+const progressFill=document.querySelector('#progress-fill');
+const questionText=document.querySelector('#question-text');
+const answerList=document.querySelector('#answer-list');
+const feedback=document.querySelector('#feedback');
+const arena=document.querySelector('#battle-arena');
+let completedLevels=loadProgress();
+let currentMapIndex=0,currentLevelIndex=0,currentQuestionIndex=0,correctHits=0,selectedAnswer=null,answered=false,hearts=3,currentQuestions=[],audioContext=null,musicTimer=null,musicStep=0,soundOn=false;
 
-let completedLevels = loadProgress();
-let currentMapIndex = 0;
-let currentLevelIndex = 0;
-let selectedAnswer = null;
-let answered = false;
-let lastAnswerCorrect = false;
+function loadProgress(){try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{"completed":[]}');if(!Array.isArray(saved.completed))return new Set();const valid=new Set(maps.flatMap((m,mi)=>m.facts.map((_,li)=>`${mi}-${li}`)));return new Set(saved.completed.filter((key)=>valid.has(key)));}catch(error){console.warn('Could not load saved island progress.',error);return new Set();}}
+function saveProgress(){try{localStorage.setItem(storageKey,JSON.stringify({completed:[...completedLevels]}));}catch(error){console.warn('Could not save island progress in this browser.',error);}}
+function key(mi,li){return `${mi}-${li}`;}
+function completedCount(mi){return maps[mi].facts.filter((_,li)=>completedLevels.has(key(mi,li))).length;}
+function isMapUnlocked(mi){return mi===0||completedCount(mi-1)===5;}
+function isLevelUnlocked(mi,li){return li===0||completedLevels.has(key(mi,li-1));}
+function showScreen(active){screens.forEach((screen)=>{screen.hidden=screen!==active;});}
 
-function loadProgress() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{"completed":[]}');
-    if (!Array.isArray(saved.completed)) return new Set();
-    const validKeys = new Set(maps.flatMap((map, mapIndex) => map.levels.map((_, levelIndex) => `${mapIndex}-${levelIndex}`)));
-    return new Set(saved.completed.filter((key) => validKeys.has(key)));
-  } catch (error) {
-    console.warn('Could not load saved island progress.', error);
-    return new Set();
-  }
-}
+function buildQuestions(mi,li){const count=totalQuestions[mi],factQuestions=maps[mi].facts[li].map(([question,correct,...wrong])=>({question,correct,wrong}));while(factQuestions.length<count){const n=factQuestions.length-5;factQuestions.push(makeMathQuestion(mi,li,n));}return factQuestions;}
+function makeMathQuestion(mi,li,n){const seed=mi*317+li*47+n*13+1;let a,b,answer,question;if(mi===1){a=18+seed%75;b=12+(seed*3)%48;if(n%2===0){answer=a+b;question=`A map has ${a} marked spots and ${b} hidden paths. How many places is that altogether?`;}else{if(a<b)[a,b]=[b,a];answer=a-b;question=`A crew collected ${a} shells and used ${b} to decorate camp. How many shells remain?`;}}else{switch(n%4){case 0:a=17+seed%68;b=13+(seed*5)%58;answer=a*b;question=`A crystal pattern has ${a} rows of ${b} gems. How many gems are there?`;break;case 1:a=3+seed%12;b=8+(seed*7)%17;answer=a*b;question=`A puzzle vault has ${a*b} tiles arranged in ${a} equal rows. How many tiles are in each row?`;break;case 2:a=240+seed*11;b=[10,15,20,25][seed%4];answer=a*b/100;question=`A ${b}% energy boost of ${a} units gives how many extra units?`;break;default:a=16+seed%39;b=11+(seed*3)%33;answer=a*b;question=`A star chart has ${a} sectors with ${b} marks in each. How many marks are on the chart?`;}}
+const wrong=[answer+Math.max(1,1+seed%7),Math.max(0,answer-Math.max(1,2+seed%9)),answer+Math.max(9,11+seed%13)];return{question,correct:String(answer),wrong:wrong.map(String)};}
 
-function saveProgress() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify({ completed: [...completedLevels] }));
-  } catch (error) {
-    console.warn('Could not save island progress in this browser.', error);
-  }
-}
+function shuffleAnswers(q,seed){const options=[q.correct,...q.wrong].map((text,index)=>({text,index}));for(let i=options.length-1;i>0;i--){const j=(seed*(i+3)+i*7)% (i+1);[options[i],options[j]]=[options[j],options[i]];}return options;}
+function renderHome(){mapList.replaceChildren();maps.forEach((map,mi)=>{const done=completedCount(mi),unlocked=isMapUnlocked(mi),tile=document.createElement('button');tile.type='button';tile.className='map-tile';tile.dataset.map=String(mi);tile.disabled=!unlocked;tile.setAttribute('aria-label',`${map.name}, ${map.difficultyName} difficulty, ${done} of 5 levels complete${unlocked?'. Open island.':'. Locked.'}`);const preview=document.createElement('span');preview.className='map-preview';const island=document.createElement('span');island.className='mini-island';island.setAttribute('aria-hidden','true');island.textContent=map.emoji;preview.append(island);if(!unlocked){const lock=document.createElement('span');lock.className='tile-lock';lock.setAttribute('aria-hidden','true');lock.textContent='🔒';preview.append(lock);}const title=document.createElement('span');title.className='map-tile-title';title.textContent=map.name;const detail=document.createElement('span');detail.className='map-tile-detail';detail.textContent=unlocked?`${map.difficultyName} · ${totalQuestions[mi]} questions per level`:'Finish the island before';const progress=document.createElement('span');progress.className='map-tile-progress';progress.textContent=unlocked?`${done} / 5 monsters defeated`:'Island locked';const track=document.createElement('span');track.className='tile-progress-track';track.setAttribute('aria-hidden','true');const fill=document.createElement('span');fill.className='tile-progress-fill';fill.style.width=`${done*20}%`;track.append(fill);progress.append(track);tile.append(preview,title,detail,progress);tile.addEventListener('click',()=>openMap(mi));mapList.append(tile);});const allDone=maps.every((_,mi)=>completedCount(mi)===5);buddyMessage.textContent=allDone?'Every monster is defeated! I feel like a legendary adventurer now.':completedLevels.size?'Nice work! Watch our hearts and we can beat every monster together!':'Hey, explorer! Keep me safe from the island monsters. Get questions right to bonk them!';}
 
-function levelKey(mapIndex, levelIndex) {
-  return `${mapIndex}-${levelIndex}`;
-}
+function updateHearts(){const text='♥ '.repeat(hearts).trim()+'♡ '.repeat(3-hearts).trim();document.querySelector('#heart-display').textContent=text;document.querySelector('#heart-display-battle').textContent=text||'♡ ♡ ♡';document.querySelector('#heart-display-battle').setAttribute('aria-label',`${hearts} of 3 hearts remaining`);document.querySelector('#heart-fill').style.width=`${hearts/3*100}%`;}
+function openMap(mi){if(!isMapUnlocked(mi))return;currentMapIndex=mi;currentLevelIndex=0;hearts=3;updateHearts();const map=maps[mi];document.querySelector('#map-title').textContent=map.name;document.querySelector('#map-description').textContent=map.description;document.querySelector('#map-difficulty').innerHTML=`<span class="eyebrow-dot"></span> ${map.difficulty}`;document.querySelector('#map-progress').textContent=`${completedCount(mi)} OF 5 MONSTERS DEFEATED`;islandStage.dataset.map=String(mi);document.querySelector('#trail-path').setAttribute('d',`M ${levelPositions.map(([x,y])=>`${x*10} ${y*6}`).join(' L ')}`);renderLevels(mi);showScreen(document.querySelector('#map-screen'));islandStage.style.animation='none';requestAnimationFrame(()=>{islandStage.style.animation='';});playMusic(mi);}
+function renderLevels(mi){levelNodes.replaceChildren();maps[mi].facts.forEach((_,li)=>{const complete=completedLevels.has(key(mi,li)),unlocked=isLevelUnlocked(mi,li),[x,y]=levelPositions[li],[monster,emoji]=maps[mi].monsters[li],node=document.createElement('button');node.type='button';node.className=`level-node${complete?' completed':''}${unlocked&&!complete?' current':''}`;node.style.left=`${x}%`;node.style.top=`${y}%`;node.disabled=!unlocked;node.setAttribute('aria-label',`Level ${li+1}, ${monster}${complete?', defeated':unlocked?', ready for battle':', locked'}`);const disc=document.createElement('span');disc.className='node-disc';disc.setAttribute('aria-hidden','true');disc.textContent=complete?'✓':unlocked?emoji:'•';const name=document.createElement('span');name.className='node-name';name.textContent=monster;node.append(disc,name);node.addEventListener('click',()=>startLevel(mi,li));levelNodes.append(node);});}
 
-function isMapUnlocked(mapIndex) {
-  if (mapIndex === 0) return true;
-  return maps[mapIndex - 1].levels.every((_, levelIndex) => completedLevels.has(levelKey(mapIndex - 1, levelIndex)));
-}
+function startLevel(mi,li){if(!isMapUnlocked(mi)||!isLevelUnlocked(mi,li))return;currentMapIndex=mi;currentLevelIndex=li;currentQuestionIndex=0;correctHits=0;selectedAnswer=null;answered=false;currentQuestions=buildQuestions(mi,li);const map=maps[mi],[monster,emoji]=map.monsters[li],count=currentQuestions.length;document.querySelector('#level-label').textContent=`${map.name.toUpperCase()} · LEVEL ${li+1}`;document.querySelector('#boss-name').textContent=monster.toUpperCase();document.querySelector('#monster-emoji').textContent=emoji;arena.dataset.map=String(mi);document.querySelector('#boss-hp-text').textContent=`${count} HP`;document.querySelector('#boss-fill').style.width='100%';document.querySelector('#category-label').textContent=`${map.difficultyName.toUpperCase()} BOSS BATTLE`;document.querySelector('#question-count').textContent=`QUESTION 1 OF ${count}`;document.querySelector('#score-count').textContent='0 HITS';progressTrack.setAttribute('aria-valuemax',String(count));progressTrack.setAttribute('aria-valuenow','0');progressFill.style.width='0%';feedback.textContent='';feedback.classList.remove('incorrect');actionButton.disabled=true;actionButton.innerHTML='Attack! <span aria-hidden="true">⚔</span>';updateHearts();showQuestion();showScreen(document.querySelector('#question-screen'));questionText.focus();}
+function showQuestion(){const q=currentQuestions[currentQuestionIndex];selectedAnswer=null;answered=false;questionText.textContent=q.question;answerList.replaceChildren();shuffleAnswers(q,currentMapIndex*100+currentLevelIndex*31+currentQuestionIndex+7).forEach(({text,index})=>{const option=document.createElement('button');option.className='answer-option';option.type='button';option.setAttribute('aria-pressed','false');option.dataset.correct=String(index===0);const letter=document.createElement('span');letter.className='answer-letter';letter.setAttribute('aria-hidden','true');letter.textContent=String.fromCharCode(65+answerList.children.length);option.append(letter,document.createTextNode(text));option.addEventListener('click',()=>selectAnswer(index===0));answerList.append(option);});actionButton.disabled=true;}
+function selectAnswer(isCorrect){if(answered)return;selectedAnswer=isCorrect;answerList.querySelectorAll('.answer-option').forEach((option)=>option.setAttribute('aria-pressed',String(option.dataset.correct==='true'===isCorrect)));actionButton.disabled=false;}
+function playEffect(kind){if(!soundOn||!audioContext)return;const now=audioContext.currentTime;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=currentMapIndex===2?'sawtooth':'triangle';osc.frequency.setValueAtTime(kind==='hit'?440:kind==='hurt'?170:kind==='win'?660:280,now);if(kind==='hit')osc.frequency.exponentialRampToValueAtTime(880,now+.11);if(kind==='hurt')osc.frequency.exponentialRampToValueAtTime(75,now+.18);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.13,now+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+(kind==='hurt'?.23:.16));osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.25);}
+function answerQuestion(){if(selectedAnswer===null||answered)return;answered=true;const correct=selectedAnswer;qAnswered(correct);}
+function qAnswered(correct){if(correct){correctHits++;currentQuestionIndex++;playEffect('hit');arena.classList.remove('hurt');arena.classList.add('hit');setTimeout(()=>arena.classList.remove('hit'),450);const count=currentQuestions.length;document.querySelector('#boss-hp-text').textContent=`${count-correctHits} HP`;document.querySelector('#boss-fill').style.width=`${(count-correctHits)/count*100}%`;scoreCount.textContent=`${correctHits} HITS`;progressTrack.setAttribute('aria-valuenow',String(correctHits));progressFill.style.width=`${correctHits/count*100}%`;feedback.textContent='Direct hit! Pip is cheering you on!';feedback.classList.remove('incorrect');answerList.querySelectorAll('.answer-option').forEach((option)=>{option.disabled=true;if(option.dataset.correct==='true')option.classList.add('correct');});actionButton.innerHTML=correctHits===count?'Finish battle <span aria-hidden="true">✦</span>':'Next question <span aria-hidden="true">→</span>';}else{hearts--;updateHearts();playEffect('hurt');arena.classList.remove('hit');arena.classList.add('hurt');setTimeout(()=>arena.classList.remove('hurt'),480);feedback.textContent=hearts===0?'Oh no! Pip needs a rest. This island will restart.':'The monster bonked Pip! One heart lost—try that question again!';feedback.classList.add('incorrect');answerList.querySelectorAll('.answer-option').forEach((option)=>{option.disabled=true;if(option.getAttribute('aria-pressed')==='true')option.classList.add('incorrect');});actionButton.innerHTML=hearts===0?'Restart island <span aria-hidden="true">↻</span>':'Try again <span aria-hidden="true">↻</span>';if(hearts===0){actionButton.disabled=false;return;}}actionButton.disabled=false;}
+function continueBattle(){if(!answered)return;if(hearts===0){resetIsland();return;}const count=currentQuestions.length;if(correctHits===count){arena.classList.remove('hit');arena.classList.add('defeated');playEffect('win');setTimeout(showResults,500);return;}if(selectedAnswer){showQuestion();return;}currentQuestionIndex=Math.max(0,currentQuestionIndex);showQuestion();}
+function handleAction(){if(!answered){answerQuestion();return;}if(hearts===0){resetIsland();return;}if(correctHits===currentQuestions.length){arena.classList.add('defeated');playEffect('win');setTimeout(showResults,400);return;}if(selectedAnswer===true){showQuestion();return;}showQuestion();}
+function resetIsland(){for(let li=0;li<5;li++)completedLevels.delete(key(currentMapIndex,li));saveProgress();hearts=3;renderHome();updateHearts();renderLevels(currentMapIndex);document.querySelector('#map-progress').textContent='0 OF 5 MONSTERS DEFEATED';showScreen(document.querySelector('#game-over-screen'));playEffect('hurt');}
+function showResults(){completedLevels.add(key(currentMapIndex,currentLevelIndex));saveProgress();renderHome();renderLevels(currentMapIndex);document.querySelector('#map-progress').textContent=`${completedCount(currentMapIndex)} OF 5 MONSTERS DEFEATED`;const map=maps[currentMapIndex],mapComplete=completedCount(currentMapIndex)===5,next=currentMapIndex+1;document.querySelector('#final-score').textContent=`${correctHits}/${currentQuestions.length}`;document.querySelector('#result-title').textContent=mapComplete?'Island champion!':'Monster defeated!';document.querySelector('#result-copy').textContent=mapComplete?(next<maps.length?`You protected Pip and cleared ${map.name}! ${maps[next].name} is now unlocked.`:'Pip is safe! You defeated every monster on every island!'):`You protected Pip from ${map.monsters[currentLevelIndex][0]}! The next monster is waiting.`;document.querySelector('#result-emoji').textContent=mapComplete?'🏆':'💥';const btn=document.querySelector('#result-next-button');if(mapComplete&&next<maps.length){btn.innerHTML=`Explore ${maps[next].name} <span aria-hidden="true">→</span>`;btn.onclick=()=>openMap(next);}else{btn.innerHTML='Back to the island <span aria-hidden="true">→</span>';btn.onclick=()=>openMap(currentMapIndex);}document.querySelector('#result-home-button').hidden=currentMapIndex===2&&mapComplete;showScreen(document.querySelector('#result-screen'));btn.focus();}
 
-function isLevelUnlocked(mapIndex, levelIndex) {
-  return levelIndex === 0 || completedLevels.has(levelKey(mapIndex, levelIndex - 1));
-}
+const tracks=[{tempo:112,scale:[261.63,329.63,392,440,523.25],wave:'sine',pattern:[0,2,1,3,2,4,1,2]},{tempo:142,scale:[196,246.94,293.66,392,440,587.33],wave:'triangle',pattern:[0,2,3,1,4,2,5,3]},{tempo:158,scale:[82.41,110,130.81,164.81,196,220],wave:'sawtooth',pattern:[0,3,2,4,1,3,5,2]};
+function playMusic(mi){if(!soundOn)return;stopMusic();try{audioContext??=new(window.AudioContext||window.webkitAudioContext)();audioContext.resume();const track=tracks[mi];musicStep=0;const tick=()=>{if(!soundOn)return;const now=audioContext.currentTime,beat=60/track.tempo,note=track.scale[track.pattern[musicStep%track.pattern.length]],osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=track.wave;osc.frequency.setValueAtTime(note,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(mi===2?.045:.035,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+beat*.72);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+beat*.75);if(musicStep%2===0){const bass=audioContext.createOscillator(),bg=audioContext.createGain();bass.type=mi===2?'sawtooth':'sine';bass.frequency.setValueAtTime(track.scale[(musicStep/2)%track.scale.length]/2,now);bg.gain.setValueAtTime(.0001,now);bg.gain.exponentialRampToValueAtTime(.025,now+.03);bg.gain.exponentialRampToValueAtTime(.0001,now+beat*.8);bass.connect(bg);bg.connect(audioContext.destination);bass.start(now);bass.stop(now+beat*.82);}musicStep++;};tick();musicTimer=setInterval(tick,60000/track.tempo); }catch(error){console.warn('Could not start island music.',error);}}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+function toggleSound(){soundOn=!soundOn;const button=document.querySelector('#sound-button');button.setAttribute('aria-pressed',String(soundOn));button.setAttribute('aria-label',soundOn?'Turn off island music':'Turn on island music');button.querySelector('span').textContent=soundOn?'Sound on':'Sound off';if(soundOn)playMusic(currentMapIndex);else stopMusic();}
 
-function completedCount(mapIndex) {
-  return maps[mapIndex].levels.filter((_, levelIndex) => completedLevels.has(levelKey(mapIndex, levelIndex))).length;
-}
-
-function renderHome() {
-  mapList.replaceChildren();
-  maps.forEach((map, mapIndex) => {
-    const done = completedCount(mapIndex);
-    const unlocked = isMapUnlocked(mapIndex);
-    const tile = document.createElement('button');
-    tile.type = 'button';
-    tile.className = 'map-tile';
-    tile.dataset.map = String(mapIndex);
-    tile.disabled = !unlocked;
-    tile.setAttribute('aria-label', unlocked
-      ? `${map.name}, ${map.difficultyName} difficulty, ${done} of 5 levels complete. Open island.`
-      : `${map.name}, locked. Complete the previous island to unlock.`);
-
-    const preview = document.createElement('span');
-    preview.className = 'map-preview';
-    const island = document.createElement('span');
-    island.className = 'mini-island';
-    island.setAttribute('aria-hidden', 'true');
-    island.textContent = map.emoji;
-    preview.append(island);
-    if (!unlocked) {
-      const lock = document.createElement('span');
-      lock.className = 'tile-lock';
-      lock.setAttribute('aria-hidden', 'true');
-      lock.textContent = '🔒';
-      preview.append(lock);
-    }
-
-    const title = document.createElement('span');
-    title.className = 'map-tile-title';
-    title.textContent = map.name;
-    const detail = document.createElement('span');
-    detail.className = 'map-tile-detail';
-    detail.textContent = unlocked ? `${map.difficultyName} · 5 levels` : 'Complete the island before';
-    const progress = document.createElement('span');
-    progress.className = 'map-tile-progress';
-    progress.textContent = unlocked ? `${done} / 5 levels complete` : 'Island locked';
-    const track = document.createElement('span');
-    track.className = 'tile-progress-track';
-    track.setAttribute('aria-hidden', 'true');
-    const fill = document.createElement('span');
-    fill.className = 'tile-progress-fill';
-    fill.style.width = `${done * 20}%`;
-    track.append(fill);
-    progress.append(track);
-    tile.append(preview, title, detail, progress);
-    tile.addEventListener('click', () => openMap(mapIndex));
-    mapList.append(tile);
-  });
-
-  const allDone = maps.every((_, mapIndex) => completedCount(mapIndex) === maps[mapIndex].levels.length);
-  const anyProgress = completedLevels.size > 0;
-  buddyMessage.textContent = allDone
-    ? 'You explored every island! I knew you had a curious mind. Want to revisit a favorite?'
-    : anyProgress
-      ? 'Look at you go! Your next trail stop is waiting. Pick an open island and let’s keep exploring!'
-      : 'Hey, explorer! I’m Pip. Pick an island and let’s find some fun facts!';
-}
-
-function showScreen(activeScreen) {
-  [homeScreen, mapScreen, questionScreen, resultScreen].forEach((screen) => {
-    screen.hidden = screen !== activeScreen;
-  });
-}
-
-function openMap(mapIndex) {
-  if (!isMapUnlocked(mapIndex)) return;
-  currentMapIndex = mapIndex;
-  const map = maps[mapIndex];
-  document.querySelector('#map-title').textContent = map.name;
-  document.querySelector('#map-description').textContent = map.description;
-  document.querySelector('#map-difficulty').innerHTML = `<span class="eyebrow-dot"></span> ${map.difficulty}`;
-  document.querySelector('#map-progress').textContent = `${completedCount(mapIndex)} OF 5 STOPS`;
-  islandStage.dataset.map = String(mapIndex);
-  document.querySelector('#trail-path').setAttribute('d', `M ${levelPositions.map(([x, y]) => `${x * 10} ${y * 6}`).join(' L ')}`);
-  renderLevels(mapIndex);
-  showScreen(mapScreen);
-  islandStage.style.animation = 'none';
-  requestAnimationFrame(() => { islandStage.style.animation = ''; });
-}
-
-function renderLevels(mapIndex) {
-  levelNodes.replaceChildren();
-  maps[mapIndex].levels.forEach((level, levelIndex) => {
-    const complete = completedLevels.has(levelKey(mapIndex, levelIndex));
-    const unlocked = isLevelUnlocked(mapIndex, levelIndex);
-    const [x, y] = levelPositions[levelIndex];
-    const node = document.createElement('button');
-    node.type = 'button';
-    node.className = `level-node${complete ? ' completed' : ''}${unlocked && !complete ? ' current' : ''}`;
-    node.style.left = `${x}%`;
-    node.style.top = `${y}%`;
-    node.disabled = !unlocked;
-    node.setAttribute('aria-label', `Level ${levelIndex + 1}, ${level.name}${complete ? ', completed' : unlocked ? ', ready to play' : ', locked'}`);
-    const disc = document.createElement('span');
-    disc.className = 'node-disc';
-    disc.setAttribute('aria-hidden', 'true');
-    disc.textContent = complete ? '✓' : unlocked ? String(levelIndex + 1) : '•';
-    const name = document.createElement('span');
-    name.className = 'node-name';
-    name.textContent = level.name;
-    node.append(disc, name);
-    node.addEventListener('click', () => startLevel(mapIndex, levelIndex));
-    levelNodes.append(node);
-  });
-}
-
-function startLevel(mapIndex, levelIndex) {
-  if (!isMapUnlocked(mapIndex) || !isLevelUnlocked(mapIndex, levelIndex)) return;
-  currentMapIndex = mapIndex;
-  currentLevelIndex = levelIndex;
-  selectedAnswer = null;
-  answered = false;
-  const map = maps[mapIndex];
-  const level = map.levels[levelIndex];
-  document.querySelector('#level-label').textContent = `${map.name.toUpperCase()} · LEVEL ${levelIndex + 1}`;
-  questionCount.textContent = 'QUESTION 1 OF 1';
-  scoreCount.textContent = '0 POINTS';
-  progressTrack.setAttribute('aria-valuenow', '0');
-  progressFill.style.width = '0%';
-  questionText.textContent = level.question;
-  feedback.textContent = '';
-  feedback.classList.remove('incorrect');
-  actionButton.disabled = true;
-  actionButton.innerHTML = 'Check answer <span aria-hidden="true">→</span>';
-  answerList.replaceChildren();
-  level.answers.forEach((answer, answerIndex) => {
-    const option = document.createElement('button');
-    option.className = 'answer-option';
-    option.type = 'button';
-    option.setAttribute('aria-pressed', 'false');
-    const letter = document.createElement('span');
-    letter.className = 'answer-letter';
-    letter.setAttribute('aria-hidden', 'true');
-    letter.textContent = String.fromCharCode(65 + answerIndex);
-    option.append(letter, document.createTextNode(answer));
-    option.addEventListener('click', () => selectAnswer(answerIndex));
-    answerList.append(option);
-  });
-  showScreen(questionScreen);
-  questionText.focus();
-}
-
-function selectAnswer(index) {
-  if (answered) return;
-  selectedAnswer = index;
-  answerList.querySelectorAll('.answer-option').forEach((option, optionIndex) => {
-    option.setAttribute('aria-pressed', String(optionIndex === index));
-  });
-  actionButton.disabled = false;
-}
-
-function checkAnswer() {
-  if (selectedAnswer === null || answered) return;
-  answered = true;
-  const level = maps[currentMapIndex].levels[currentLevelIndex];
-  lastAnswerCorrect = selectedAnswer === level.correct;
-  if (lastAnswerCorrect) scoreCount.textContent = '1 POINT';
-  answerList.querySelectorAll('.answer-option').forEach((option, index) => {
-    option.disabled = true;
-    if (index === level.correct) option.classList.add('correct');
-    if (index === selectedAnswer && !lastAnswerCorrect) option.classList.add('incorrect');
-  });
-  feedback.textContent = lastAnswerCorrect
-    ? 'That’s right! Nice one.'
-    : `Not quite — the answer is ${level.answers[level.correct]}.`;
-  feedback.classList.toggle('incorrect', !lastAnswerCorrect);
-  actionButton.innerHTML = 'Finish level <span aria-hidden="true">→</span>';
-}
-
-function showResults() {
-  completedLevels.add(levelKey(currentMapIndex, currentLevelIndex));
-  saveProgress();
-  renderHome();
-  const map = maps[currentMapIndex];
-  const mapComplete = completedCount(currentMapIndex) === map.levels.length;
-  const nextMapIndex = currentMapIndex + 1;
-  const nextMapUnlocked = nextMapIndex < maps.length && isMapUnlocked(nextMapIndex);
-  document.querySelector('#final-score').textContent = lastAnswerCorrect ? '1 / 1' : '0 / 1';
-  document.querySelector('#result-title').textContent = mapComplete ? 'Island explored!' : lastAnswerCorrect ? 'Brilliant!' : 'Nice exploring!';
-  document.querySelector('#result-copy').textContent = mapComplete
-    ? nextMapUnlocked ? `You finished ${map.name}! ${maps[nextMapIndex].name} is now open.` : currentMapIndex === maps.length - 1 ? 'You explored every island. Pip is doing a happy dance!' : `You finished ${map.name}! A new island is now open.`
-    : 'That stop is complete. The next trail marker is ready when you are.';
-  document.querySelector('#result-emoji').textContent = mapComplete ? '🏝️' : lastAnswerCorrect ? '✨' : '🌟';
-  const continueButton = document.querySelector('#result-next-button');
-  if (nextMapUnlocked) {
-    continueButton.textContent = `Explore ${maps[nextMapIndex].name} →`;
-    continueButton.onclick = () => openMap(nextMapIndex);
-  } else {
-    continueButton.innerHTML = 'Back to the island <span aria-hidden="true">→</span>';
-    continueButton.onclick = () => openMap(currentMapIndex);
-  }
-  document.querySelector('#result-home-button').hidden = currentMapIndex === maps.length - 1 && mapComplete;
-  showScreen(resultScreen);
-  continueButton.focus();
-}
-
-document.querySelector('#back-home-button').addEventListener('click', () => {
-  renderHome();
-  showScreen(homeScreen);
-});
-document.querySelector('#quiz-back-button').addEventListener('click', () => openMap(currentMapIndex));
-document.querySelector('#result-home-button').addEventListener('click', () => {
-  renderHome();
-  showScreen(homeScreen);
-});
-actionButton.addEventListener('click', () => {
-  if (!answered) checkAnswer();
-  else showResults();
-});
-renderHome();
+document.querySelector('#sound-button').addEventListener('click',toggleSound);document.querySelector('#back-home-button').addEventListener('click',()=>{renderHome();showScreen(document.querySelector('#home-screen'));});document.querySelector('#quiz-back-button').addEventListener('click',()=>{renderLevels(currentMapIndex);showScreen(document.querySelector('#map-screen'));});document.querySelector('#result-home-button').addEventListener('click',()=>{renderHome();showScreen(document.querySelector('#home-screen'));});document.querySelector('#game-over-home-button').addEventListener('click',()=>{renderHome();showScreen(document.querySelector('#home-screen'));});document.querySelector('#retry-map-button').addEventListener('click',()=>openMap(currentMapIndex));actionButton.addEventListener('click',handleAction);renderHome();updateHearts();
