@@ -392,3 +392,101 @@ playMusic = function (mapIndex) {
   }
 };
 
+
+
+const buddyArtStyles = [
+  '.pip-art{transform-box:fill-box;transform-origin:center bottom;transition:filter .2s ease}',
+  '.face-worried,.face-panicked,.scars,.blood-drips,.knife-arm,.pip-ghost{display:none}',
+  '.pip-expression,.pip-blood{display:none!important}',
+  '.pip-fighter[data-hearts="3"] .face-happy{display:block}',
+  '.pip-fighter[data-hearts="2"] .face-worried,.pip-fighter[data-hearts="1"] .face-panicked{display:block}',
+  '.pip-fighter[data-hearts="2"] .knife-arm,.pip-fighter[data-hearts="1"] .knife-arm,.pip-fighter[data-hearts="1"] .scars,.pip-fighter[data-hearts="1"] .blood-drips{display:block}',
+  '.pip-fighter[data-hearts="2"] .arm-left{transform:rotate(-20deg);transform-origin:45px 95px}',
+  '.pip-fighter[data-hearts="2"] .arm-right{transform:rotate(27deg);transform-origin:116px 96px}',
+  '.pip-fighter[data-hearts="2"] .face-worried{filter:drop-shadow(0 0 3px #b7f8ff)}',
+  '.pip-fighter[data-hearts="1"] .arm-left{transform-origin:45px 95px;animation:panic-left .24s ease-in-out infinite alternate}',
+  '.pip-fighter[data-hearts="1"] .arm-right{transform-origin:116px 96px;animation:panic-right .24s ease-in-out infinite alternate}',
+  '.pip-fighter[data-hearts="1"] .pip-art{animation:panic-body .19s linear infinite}',
+  '.pip-fighter[data-hearts="1"] .blood-drips path{animation:svg-drip .4s ease-in infinite alternate}',
+  '.pip-fighter[data-hearts="0"] .pip-art{animation:buddy-pop .48s cubic-bezier(.2,.8,.3,1) forwards}',
+  '.pip-fighter[data-hearts="0"] .pip-ghost{display:block;transform-origin:center;animation:ghost-float 1.5s ease-in-out .38s infinite alternate both}',
+  '.battle-arena.heart-impacting:after{position:absolute;z-index:5;top:50%;left:27%;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,#e8ffffd9 20%,#caffff62 43%,transparent 72%);content:"";pointer-events:none;transform:translate(-50%,-50%);animation:heart-impact .48s ease-out forwards}',
+  '.battle-arena.pip-exploding:before{position:absolute;z-index:5;top:51%;left:27%;width:178px;height:178px;border-radius:50%;background:radial-gradient(circle,#fff 0,#edffff 18%,#e6fcffad 34%,#d3f8ff24 58%,transparent 72%);content:"";pointer-events:none;transform:translate(-50%,-50%);animation:death-flash .82s ease-out forwards}',
+  '.pip-burst{position:absolute;z-index:6;top:51%;left:27%;width:1px;height:1px;pointer-events:none}',
+  '.pip-particle{position:absolute;width:var(--size);height:var(--size);border:1px solid #fff;border-radius:3px;background:var(--color);box-shadow:0 0 9px #e8ffff;animation:particle-pop .86s cubic-bezier(.13,.72,.28,1) var(--delay) forwards}',
+  '@keyframes panic-left{to{transform:rotate(-43deg) translateY(-8px)}}@keyframes panic-right{to{transform:rotate(40deg) translateY(-9px)}}',
+  '@keyframes panic-body{25%{transform:translate(-2px,1px) rotate(-2deg)}75%{transform:translate(2px,-1px) rotate(2deg)}}@keyframes svg-drip{to{transform:translateY(9px)}}',
+  '@keyframes buddy-pop{0%{opacity:1;transform:scale(1)}35%{opacity:.9;transform:scale(1.18)}100%{opacity:0;transform:scale(.15) rotate(16deg)}}',
+  '@keyframes ghost-float{from{transform:translateY(2px) rotate(-4deg)}to{transform:translateY(-9px) rotate(4deg)}}',
+  '@keyframes heart-impact{0%{opacity:1;transform:translate(-50%,-50%) scale(.1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.75)}}',
+  '@keyframes death-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.75)}}',
+  '@keyframes particle-pop{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin)) scale(.2)}}',
+  '@media(prefers-reduced-motion:reduce){.pip-fighter[data-hearts="1"] .arm-left,.pip-fighter[data-hearts="1"] .arm-right,.pip-fighter[data-hearts="1"] .pip-art{animation:none}}'
+].join('\n');
+const buddyStyle = document.createElement('style');
+buddyStyle.textContent = buddyArtStyles;
+document.head.append(buddyStyle);
+
+const updateHeartsBeforeRedraw = updateHearts;
+updateHearts = function () {
+  updateHeartsBeforeRedraw();
+  document.querySelector('#pip-fighter').dataset.hearts = String(hearts);
+};
+
+function playHeartLossSound() {
+  if (!soundOn || !audioContext) return;
+  playNoise(.38, .22, 'bandpass', 1900);
+  playTone(880, .32, 'sine', .13, 110, .01);
+  playTone(620, .27, 'triangle', .11, 90, .08);
+}
+
+function playBuddyPopSound() {
+  if (!soundOn || !audioContext) return;
+  playNoise(.72, .4, 'lowpass', 700);
+  playTone(190, .62, 'sawtooth', .2, 28, .01);
+  playTone(1040, .28, 'sine', .14, 120, .05);
+}
+
+function burstBuddy() {
+  const arena = document.querySelector('#battle-arena');
+  arena.classList.remove('heart-impacting');
+  arena.classList.add('pip-exploding');
+  const particles = document.createElement('span');
+  particles.className = 'pip-burst';
+  particles.setAttribute('aria-hidden', 'true');
+  const colors = ['#ffffff', '#d9ffff', '#99f7ff', '#d8d2ff'];
+  for (let i = 0; i < 18; i++) {
+    const angle = i * 137.5 * Math.PI / 180;
+    const distance = 52 + (i % 5) * 15;
+    const particle = document.createElement('span');
+    particle.className = 'pip-particle';
+    particle.style.setProperty('--x', String(Math.cos(angle) * distance) + 'px');
+    particle.style.setProperty('--y', String(Math.sin(angle) * distance) + 'px');
+    particle.style.setProperty('--spin', String(i * 67) + 'deg');
+    particle.style.setProperty('--size', String(7 + i % 5) + 'px');
+    particle.style.setProperty('--delay', String(i % 4 * 18) + 'ms');
+    particle.style.setProperty('--color', colors[i % colors.length]);
+    particles.append(particle);
+  }
+  arena.append(particles);
+  playBuddyPopSound();
+  setTimeout(() => particles.remove(), 1100);
+}
+
+const answerWithBuddyDamage = qAnswered;
+qAnswered = function (correct) {
+  answerWithBuddyDamage(correct);
+  if (correct) return;
+  setTimeout(() => {
+    const arena = document.querySelector('#battle-arena');
+    if (hearts > 0) {
+      arena.classList.remove('heart-impacting');
+      void arena.offsetWidth;
+      arena.classList.add('heart-impacting');
+      playHeartLossSound();
+      setTimeout(() => arena.classList.remove('heart-impacting'), 520);
+    } else {
+      burstBuddy();
+    }
+  }, 450);
+};
