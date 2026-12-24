@@ -579,13 +579,16 @@ document.head.append(pipTransitionStyles);
 
 const updateHeartsBeforeSimplePip = updateHearts;
 updateHearts = function () {
-  updateHeartsBeforeSimplePip();
   const fighter = document.querySelector('#pip-fighter');
   const sprite = fighter.querySelector('.buddy-art');
+  const sourceBeforeUpdate = sprite && sprite.getAttribute('src');
+  updateHeartsBeforeSimplePip();
   fighter.dataset.hearts = String(hearts);
   if (!sprite) return;
   const nextSource = hearts === 0 ? pipStates[1] : pipStates[hearts];
-  if (nextSource) transitionPipSprite(sprite, nextSource);
+  if (!nextSource) return;
+  if (sourceBeforeUpdate && sprite.getAttribute('src') !== nextSource) sprite.setAttribute('src', sourceBeforeUpdate);
+  if (sourceBeforeUpdate !== nextSource) transitionPipSprite(sprite, nextSource);
 };
 
 const burstBuddyCore = burstBuddyWithReference;
