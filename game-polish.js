@@ -294,7 +294,11 @@ function startBonusChallenge() {
   document.querySelector('#boss-hp-text').textContent = '3 HP';
   document.querySelector('#boss-fill').style.width = '100%';
   document.querySelector('#category-label').textContent = 'OPTIONAL HEART CHALLENGE';
+  scoreCount.textContent = '0 HITS';
   progressTrack.setAttribute('aria-valuemax', '3');
+  progressTrack.setAttribute('aria-valuenow', '0');
+  progressFill.style.width = '0%';
+  document.querySelector('#boss-fill').style.width = '100%';
   showQuestion();
   showScreen(document.querySelector('#question-screen'));
   questionText.focus();
@@ -373,7 +377,7 @@ playMusic = function (mapIndex) {
       playTone(note * tension, beat / 1000 * .72, track.lead, mapIndex === 2 ? .043 : .026, note * .98);
       if (step % 2 === 0) {
         playTone(track.bass[(step / 2) % track.bass.length], beat / 1000 * 1.5, mapIndex === 2 ? 'sawtooth' : 'triangle', mapIndex === 2 ? .075 : .048, track.bass[(step / 2) % track.bass.length] * .96);
-        playTone(65, .13, 'sine', .15,  thirtyFive(), .001);
+        playTone(55, .16, 'sine', .16, 35, .001);
       }
       if (step % 4 === 2) playNoise(.11, mapIndex === 0 ? .045 : .095, 'highpass', 2600);
       if (mapIndex === 2 && step % 2 === 1) {
@@ -388,4 +392,3 @@ playMusic = function (mapIndex) {
   }
 };
 
-function thirtyFive() { return 35; }
