@@ -23,7 +23,7 @@ const maps = [
 ];
 
 const levelPositions = [[18,75],[36,54],[55,67],[75,45],[61,25]];
-const storageKey='curious-island-progress-v1';
+const storageKey='curious-island-battle-progress-v2';
 const totalQuestions=[5,10,20];
 const screenIds=['#home-screen','#map-screen','#question-screen','#result-screen','#game-over-screen'];
 const screens=screenIds.map((id)=>document.querySelector(id));
