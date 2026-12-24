@@ -15,10 +15,12 @@ Play at <https://sandrobagashvili30-gif.github.io/general-knowledge-quiz/>.
 ## What's inside
 
 - Three colorful islands, each with five different monsters and boss battles
-- Five, ten, or twenty questions per level, depending on island difficulty
+- Five, ten, or twenty questions per level, with distinct question sets for each monster
 - Correct answers damage the monster; wrong answers cost one of Pip's three island hearts
+- Animated monster attacks, Pip's changing injury expressions, and a warning when one heart remains
+- An optional Heart Grove challenge after two island levels rewards one heart but does not count toward island completion
 - Hearts carry between levels on an island; losing all three restarts that island
 - New islands unlock as you defeat all five monsters on the one before
-- Original synthesized island music: peaceful, lively battle, and hard rock-inspired themes
+- More intense synthesized island music, creature-inspired attack sounds, and animated characters
 - Progress saved in your browser between visits
-- Responsive layout, animated characters, and keyboard-friendly controls
+- Responsive layout and keyboard-friendly controls
