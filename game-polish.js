@@ -490,3 +490,22 @@ qAnswered = function (correct) {
     }
   }, 450);
 };
+
+
+const startLevelBeforeArtCleanup = startLevel;
+startLevel = function (mapIndex, levelIndex) {
+  const arena = document.querySelector('#battle-arena');
+  arena.classList.remove('pip-exploding', 'heart-impacting');
+  const burst = arena.querySelector('.pip-burst');
+  if (burst) burst.remove();
+  startLevelBeforeArtCleanup(mapIndex, levelIndex);
+};
+
+const resetIslandBeforeArtCleanup = resetIsland;
+resetIsland = function () {
+  resetIslandBeforeArtCleanup();
+  const arena = document.querySelector('#battle-arena');
+  arena.classList.remove('pip-exploding', 'heart-impacting');
+  const burst = arena.querySelector('.pip-burst');
+  if (burst) burst.remove();
+};
