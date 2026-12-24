@@ -544,3 +544,58 @@ resetIsland = function () {
   fighter.classList.remove('popping');
   resetIslandWithReference();
 };
+
+const pipStates = {
+  3: 'assets/pip-calm.svg',
+  2: 'assets/pip-hurt.svg',
+  1: 'assets/pip-panic.svg'
+};
+
+function transitionPipSprite(sprite, nextSource, animateOutgoing = true) {
+  if (!sprite || sprite.getAttribute('src') === nextSource) return;
+  const fighter = sprite.closest('.pip-fighter');
+  if (animateOutgoing && fighter) {
+    const outgoing = sprite.cloneNode(true);
+    outgoing.removeAttribute('id');
+    outgoing.setAttribute('alt', '');
+    outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.classList.add('buddy-art-outgoing');
+    fighter.append(outgoing);
+    setTimeout(() => outgoing.remove(), 500);
+  }
+  sprite.setAttribute('src', nextSource);
+  sprite.classList.add('buddy-art-arriving');
+  setTimeout(() => sprite.classList.remove('buddy-art-arriving'), 500);
+}
+
+const pipTransitionStyles = document.createElement('style');
+pipTransitionStyles.textContent = `
+  .pip-fighter .buddy-art-outgoing{position:absolute;z-index:2;inset:0;pointer-events:none;animation:pip-sprite-out .46s ease-in both!important}
+  .pip-fighter .buddy-art-arriving{animation:pip-sprite-in .46s cubic-bezier(.2,.75,.25,1) both!important}
+  @keyframes pip-sprite-out{0%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(-8px) scale(.92)}}
+  @keyframes pip-sprite-in{0%{opacity:0;transform:translateX(8px) scale(.92)}70%{opacity:1;transform:translateX(-1px) scale(1.025)}100%{opacity:1;transform:translateX(0) scale(1)}}
+`;
+document.head.append(pipTransitionStyles);
+
+const updateHeartsBeforeSimplePip = updateHearts;
+updateHearts = function () {
+  updateHeartsBeforeSimplePip();
+  const fighter = document.querySelector('#pip-fighter');
+  const sprite = fighter.querySelector('.buddy-art');
+  fighter.dataset.hearts = String(hearts);
+  if (!sprite) return;
+  const nextSource = hearts === 0 ? pipStates[1] : pipStates[hearts];
+  if (nextSource) transitionPipSprite(sprite, nextSource);
+};
+
+const burstBuddyCore = burstBuddyWithReference;
+burstBuddy = function () {
+  const fighter = document.querySelector('#pip-fighter');
+  const sprite = fighter.querySelector('.buddy-art');
+  fighter.classList.add('popping');
+  burstBuddyCore();
+  setTimeout(() => {
+    fighter.classList.remove('popping');
+    transitionPipSprite(sprite, 'assets/pip-ghost.svg', false);
+  }, 510);
+};
