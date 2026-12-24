@@ -492,20 +492,55 @@ qAnswered = function (correct) {
 };
 
 
-const startLevelBeforeArtCleanup = startLevel;
-startLevel = function (mapIndex, levelIndex) {
-  const arena = document.querySelector('#battle-arena');
-  arena.classList.remove('pip-exploding', 'heart-impacting');
-  const burst = arena.querySelector('.pip-burst');
-  if (burst) burst.remove();
-  startLevelBeforeArtCleanup(mapIndex, levelIndex);
+const referenceArtStyles = [
+  '.buddy-art{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;filter:drop-shadow(0 5px 8px #0005)}',
+  '.buddy-home .buddy-art{animation:bob 2.8s ease-in-out infinite}',
+  '.pip-fighter[data-hearts="1"] .buddy-art{animation:both-hands-tremble .22s ease-in-out infinite alternate}',
+  '.pip-fighter.popping .buddy-art{animation:reference-pop .48s cubic-bezier(.2,.8,.3,1) forwards}',
+  '.pip-fighter[data-hearts="0"] .buddy-art{filter:drop-shadow(0 0 14px #d9ffff)}',
+  '@keyframes both-hands-tremble{from{transform:translateX(-4px) rotate(-1deg)}to{transform:translateX(4px) rotate(1deg)}}',
+  '@keyframes reference-pop{0%{opacity:1;transform:scale(1)}35%{opacity:.92;transform:scale(1.18)}100%{opacity:0;transform:scale(.15) rotate(12deg)}}',
+  '@media(prefers-reduced-motion:reduce){.pip-fighter[data-hearts="1"] .buddy-art{animation:none}}'
+].join('\n');
+const referenceStyle = document.createElement('style');
+referenceStyle.textContent = referenceArtStyles;
+document.head.append(referenceStyle);
+
+const updateHeartsBeforeReferenceSprites = updateHearts;
+updateHearts = function () {
+  updateHeartsBeforeReferenceSprites();
+  const fighter = document.querySelector('#pip-fighter');
+  const sprite = fighter.querySelector('.buddy-art');
+  fighter.dataset.hearts = String(hearts);
+  if (!sprite) return;
+  if (hearts === 3) sprite.src = 'assets/pip-3-hearts.png';
+  else if (hearts === 2) sprite.src = 'assets/pip-2-hearts.png';
+  else if (hearts === 1) sprite.src = 'assets/pip-1-heart.png';
+  else if (!document.querySelector('#battle-arena').classList.contains('pip-exploding')) sprite.src = 'assets/pip-1-heart.png';
 };
 
-const resetIslandBeforeArtCleanup = resetIsland;
+const burstBuddyWithReference = burstBuddy;
+burstBuddy = function () {
+  const fighter = document.querySelector('#pip-fighter');
+  const sprite = fighter.querySelector('.buddy-art');
+  fighter.classList.add('popping');
+  burstBuddyWithReference();
+  setTimeout(() => {
+    sprite.src = 'assets/pip-ghost.png';
+    fighter.classList.remove('popping');
+  }, 510);
+};
+
+const startLevelWithReference = startLevel;
+startLevel = function (mapIndex, levelIndex) {
+  const fighter = document.querySelector('#pip-fighter');
+  fighter.classList.remove('popping');
+  startLevelWithReference(mapIndex, levelIndex);
+};
+
+const resetIslandWithReference = resetIsland;
 resetIsland = function () {
-  resetIslandBeforeArtCleanup();
-  const arena = document.querySelector('#battle-arena');
-  arena.classList.remove('pip-exploding', 'heart-impacting');
-  const burst = arena.querySelector('.pip-burst');
-  if (burst) burst.remove();
+  const fighter = document.querySelector('#pip-fighter');
+  fighter.classList.remove('popping');
+  resetIslandWithReference();
 };
