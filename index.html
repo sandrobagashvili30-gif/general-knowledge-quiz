@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6fb">
+    <meta name="description" content="Take a quick, fun general knowledge quiz.">
+    <title>Curious? — General Knowledge Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Curious quiz home"><span class="brand-mark" aria-hidden="true">?</span> curious</a>
+        <span class="topbar-note">A little knowledge goes a long way</span>
+      </header>
+
+      <section class="quiz-card" aria-labelledby="page-title">
+        <div class="card-spark spark-one" aria-hidden="true">✳</div>
+        <div class="card-spark spark-two" aria-hidden="true">✦</div>
+
+        <section id="welcome-screen" class="screen welcome-screen">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR QUICK BRAIN BREAK</div>
+          <div class="hero-icon" aria-hidden="true">🧠</div>
+          <h1 id="page-title">Curious <span>by nature?</span></h1>
+          <p class="intro-copy">Take on 8 bite-sized questions and see how much you know about the world.</p>
+          <div class="quiz-facts" aria-label="Quiz details">
+            <span><span aria-hidden="true">◷</span> 2 minutes</span>
+            <span><span aria-hidden="true">✦</span> 8 questions</span>
+            <span><span aria-hidden="true">◎</span> Just for fun</span>
+          </div>
+          <button id="start-button" class="button button-primary" type="button">Let’s play <span aria-hidden="true">→</span></button>
+          <p class="no-pressure">No timer. No pressure. Just you and your brain.</p>
+        </section>
+
+        <section id="question-screen" class="screen question-screen" hidden aria-labelledby="question-text">
+          <div class="quiz-meta"><span id="question-count">QUESTION 1 OF 8</span><span id="score-count">0 POINTS</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="progress-fill" class="progress-fill"></div></div>
+          <p id="category-label" class="category-label">GENERAL KNOWLEDGE</p>
+          <h2 id="question-text" class="question-text" tabindex="-1"></h2>
+          <div id="answer-list" class="answer-list" role="group" aria-label="Choose an answer"></div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+          <button id="action-button" class="button button-primary action-button" type="button" disabled>Check answer <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section id="result-screen" class="screen result-screen" hidden aria-labelledby="result-title">
+          <div id="result-emoji" class="result-emoji" aria-hidden="true">🎉</div>
+          <p class="eyebrow result-eyebrow"><span class="eyebrow-dot"></span> QUIZ COMPLETE</p>
+          <h2 id="result-title" class="result-title">Nicely done!</h2>
+          <p id="result-copy" class="result-copy"></p>
+          <div class="score-badge"><span id="final-score" class="final-score">0/8</span><span class="score-caption">YOUR SCORE</span></div>
+          <button id="restart-button" class="button button-primary" type="button">Play again <span aria-hidden="true">↻</span></button>
+          <p class="no-pressure">Keep that curiosity going.</p>
+        </section>
+      </section>
+      <footer class="page-footer">MADE FOR CURIOUS MINDS <span aria-hidden="true">✦</span></footer>
+    </main>
+  </body>
+</html>
