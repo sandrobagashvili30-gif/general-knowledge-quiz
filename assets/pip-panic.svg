@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 250">
   <defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#498aa6"/><stop offset="1" stop-color="#1c6488"/></linearGradient></defs>
+  <style>
+    @keyframes arms-rock{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+    .panic-arms{transform-box:fill-box;transform-origin:center;animation:arms-rock .24s ease-in-out infinite alternate}
+    @media(prefers-reduced-motion:reduce){.panic-arms{animation:none}}
+  </style>
   <ellipse cx="110" cy="239" rx="57" ry="8" fill="#10253b" opacity=".2"/>
   <g stroke="#174b66" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
     <g class="panic-arms"><path class="panic-arm-left" d="M58 151c-16-4-28-1-39 8-12 10-6 21 5 20l27-8" fill="url(#b)"/><path class="panic-arm-right" d="M162 151c16-4 28-1 39 8 12 10 6 21-5 20l-27-8" fill="url(#b)"/></g>
